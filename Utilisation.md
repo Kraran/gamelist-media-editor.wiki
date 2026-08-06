@@ -1,50 +1,54 @@
 # Utilisation
 
-Une fois le serveur démarré, ouvre [http://127.0.0.1:5050](http://127.0.0.1:5050) dans ton navigateur.
+Version documentée : **1.1.0**
 
 ## Interface
 
-| Zone | Rôle |
-|------|------|
-| **Liste de jeux** (gauche) | Jeux triés par nom + barre de recherche |
-| **Filtres médias** | Afficher seulement les jeux sans image, vidéo, etc. |
-| **Éditeur** (droite) | Médias + métadonnées du jeu sélectionné |
-| **Outils** | Sauvegarde `.bak`, purge des `<region>` |
-| **Recharger** | Relit le `gamelist.xml` depuis le disque |
-| **Quitter** | Arrête le serveur et tente de fermer l’onglet |
+Après le lancement :
 
-Clique un jeu dans la liste pour l’éditer.
+1. **Barre du haut** : titre, nombre de jeux, **nom du système** (dossier du gamelist), boutons Recharger / Outils / Quitter  
+2. **Liste à gauche** : recherche + filtres « médias manquants »  
+3. **Éditeur à droite** : nom, médias, description, métadonnées, boutons **ScreenScraper** et **Arcade DB**
+
+Sélectionne un jeu dans la liste pour l’éditer.
 
 ## Filtres « médias manquants »
 
-Sous la recherche, des pastilles permettent de ne garder que les jeux :
+Au-dessus de la liste : **Tous**, **Sans image**, **Sans vidéo**, **Sans marquee**, **Sans manuel**, **Sans boxback**, **Un média manquant**.
 
-- **Sans image** / **sans vidéo** / **sans marquee** / **sans manuel** / **sans boxback**
-- **Au moins un média manquant**
-
-Un petit **nombre** indique combien de jeux matchent (en tenant compte de la recherche).
+La pastille indique le **nombre** de jeux concernés (en tenant compte de la recherche).
 
 ## Médias (glisser-déposer)
 
 Zones : **Image**, **Vidéo**, **Marquee**, **Manuel (PDF)**, **Box Back**.
 
-- Fichier depuis l’explorateur → glisser sur la zone
-- Image / média depuis le web → glisser l’image (ou coller une URL `http(s)` si supporté)
+- Fichier depuis l’explorateur → glisser sur la zone  
+- Depuis le web → glisser une image ou fournir une URL `http(s)`
 
-L’outil copie le fichier dans le bon dossier (`images/`, `videos/`, `manuals/`), met à jour le XML, et **supprime l’ancien fichier** si le chemin change (ex. `.png` → `.jpg`).
+L’outil copie le fichier dans le bon dossier, met à jour le XML, et **supprime l’ancien fichier** si le chemin change (ex. `.png` → `.jpg`).
 
-Limite de taille : **50 Mo** (fichier local ou téléchargement URL).
+Limite : **50 Mo**.
 
 Le bouton **✕** retire la balise du XML **sans** supprimer le fichier sur le disque.
 
+## Scrapers (1.1.0)
+
+Voir la page dédiée **[Scrapers](Scrapers)**.
+
+En résumé :
+
+1. Sélectionne un jeu  
+2. Clique **ScreenScraper** (multi-système) ou **Arcade DB** (arcade / MAME)  
+3. Attends le spinner  
+4. Coche les champs à importer  
+5. **Appliquer la sélection**
+
 ## Nom et description
 
-- Champ **name** + bouton Enregistrer (ou Entrée)
-- Zone **desc** + bouton Enregistrer (ou **Ctrl+S** dans le champ)
+- Champ **name** + Enregistrer (ou Entrée)  
+- Zone **desc** + Enregistrer (ou **Ctrl+S**)
 
 ## Métadonnées
-
-Champs modifiables :
 
 | Champ | Notes |
 |-------|--------|
@@ -52,45 +56,44 @@ Champs modifiables :
 | `releasedate` | Date de sortie |
 | `developer` / `publisher` | Texte libre |
 | `family` / `players` | Texte libre |
-| `lang` | Code pays 2 lettres + `eu`, `wr` — drapeau affiché à côté |
+| `lang` | Code 2 lettres + `eu`, `wr` — drapeau à côté |
 | `genre` | Liste guidée (genre + sous-genre) |
-
-Bouton **Enregistrer les métadonnées** (ou **Ctrl+S** selon le focus).
 
 ## Panneau Outils
 
 Bouton **Outils** :
 
-1. **Sauvegarder le gamelist.xml** → crée `gamelist.xml.bak` à côté du XML
-2. **Supprimer toutes les balises `<region>`** → confirmation + case optionnelle pour créer un `.bak` avant
+1. **Sauvegarder le gamelist.xml** → `gamelist.xml.bak`  
+2. **Supprimer toutes les balises `<region>`** → confirmation + case `.bak` optionnelle  
+3. **ScreenScraper — compte membre** (optionnel) : ssid + mot de passe pour le **boost** de quotas  
+
+Les identifiants **développeur** (logiciel) sont déjà intégrés : tu n’as rien à saisir pour scraper.
 
 ## Supprimer un jeu
 
 Bouton **Supprimer ce jeu** :
 
-- confirmation obligatoire
-- case **créer une sauvegarde .bak** (cochée par défaut)
-- efface ROM + médias liés + entrée XML
+- confirmation  
+- case **sauvegarde .bak** (recommandée)  
+- efface ROM + médias liés + entrée XML  
 
-Irréversible (sauf restauration manuelle du `.bak`).
+Irréversible (sauf restauration du `.bak`).
 
 ## Recharger la liste
 
-Bouton **Recharger** : relit le XML depuis le disque sans redémarrer le serveur (utile si le fichier a été modifié ailleurs).
+Bouton **Recharger** : relit le XML depuis le disque sans redémarrer le serveur.
 
 ## Raccourcis clavier
 
 | Raccourci | Action |
 |-----------|--------|
-| **↑** / **↓** | Jeu précédent / suivant (liste filtrée) |
-| **PageUp** / **PageDown** | Saut d’environ 10 jeux |
+| **↑** / **↓** | Jeu précédent / suivant |
+| **PageUp** / **PageDown** | Saut ~10 jeux |
 | **Home** / **End** | Premier / dernier jeu visible |
-| **Ctrl+S** | Enregistrer (selon le champ focus, ou tout si éditeur ouvert) |
-| **Ctrl+F** ou **/** | Focus barre de recherche |
-| **Échap** | Fermer le panneau Outils / annuler une confirmation |
-
-Depuis la barre de recherche, **↓** entre dans la liste.
+| **Ctrl+S** | Enregistrer |
+| **Ctrl+F** ou **/** | Focus recherche |
+| **Échap** | Fermer panneau / annuler |
 
 ## Quitter
 
-Bouton **Quitter** → confirmation → arrêt du serveur (la fenêtre de commande se ferme si lancée via `Lancer.bat`). L’onglet navigateur se ferme si le navigateur le permet.
+Bouton **Quitter** → confirmation → arrêt du serveur (la console se ferme avec `Lancer.bat`).
