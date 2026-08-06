@@ -2,73 +2,66 @@
 
 ## `ModuleNotFoundError: No module named 'flask'`
 
-Dépendances absentes.
-
 ```bash
 python -m pip install -r requirements.txt
-# ou
-python -m pip install flask lxml requests
 ```
 
-Avec le **Setup Windows**, relance `Installer.bat`.
+ou : `python -m pip install flask lxml requests`
+
+---
 
 ## « Une tentative d’accès à un socket de manière interdite… »
 
-Souvent lié à un ancien port **5000** réservé sous Windows. Ce projet utilise **5050**.
+Souvent le port **5000** sous Windows. Ce projet utilise **5050**. Sinon :
 
-Si le message persiste :
+1. Ferme les autres instances  
+2. Vérifie l’antivirus  
+3. Change le port dans `app.py` en dernier recours  
 
-- ferme les autres fenêtres de l’éditeur ;
-- vérifie l’antivirus / pare-feu pour Python ;
-- change le port à la fin de `app.py` (`port=5050`).
+---
 
-## Le navigateur ne s’ouvre pas / page blanche
+## Page blanche / navigateur ne s’ouvre pas
 
-1. Ouvre manuellement [http://127.0.0.1:5050](http://127.0.0.1:5050)
-2. Vérifie que la fenêtre noire (`Lancer.bat`) est toujours ouverte
-3. Lis les messages d’erreur dans cette fenêtre
+1. Ouvre [http://127.0.0.1:5050](http://127.0.0.1:5050) à la main  
+2. Garde la fenêtre `Lancer.bat` ouverte  
+3. Lis l’éventuelle erreur dans la console  
 
-## Fichier `gamelist.xml` introuvable
+---
 
-- Vérifie le chemin (préfère le **glisser-déposer**)
-- Enlève les guillemets en trop si tu as collé le chemin à la main
-- Le fichier doit exister **avant** le lancement
+## ScreenScraper / Arcade DB : « Aucun jeu trouvé »
 
-## Aucun jeu dans la liste
+- Vérifie que la ROM est bien indiquée dans le XML (`path`)  
+- **Arcade DB** : le nom de fichier doit être un romset MAME (`mslug`, pas « Metal Slug »)  
+- **ScreenScraper** : hash parfois impossible (format rare) → le fallback nom propose des candidats  
+- Vérifie le **dossier système** (badge en haut) : un mauvais mapping peut limiter les résultats SS  
 
-- Le XML est-il valide et contient-il des balises `<game>` ?
-- Clique **Recharger**
-- Regarde le message d’état en bas de l’interface / dans la console
+---
 
-## Images / vidéos absentes dans RetroBat après édition
+## Message quota / threads / « trop de requêtes »
 
-1. Redémarre EmulationStation / RetroBat (ou « Update Gamelists »)
-2. Vérifie que les fichiers sont bien dans `images/` ou `videos/` à côté du XML
-3. Chemins attendus dans le XML : `./images/monjeu-image.png`
+Les APIs limitent le débit. L’outil affiche un toast **orange** et espace déjà les appels.
 
-## Fichier trop volumineux
+- Attends 30–60 secondes  
+- Pour ScreenScraper : renseigne un **compte membre** dans Outils (boost)  
+- Évite de lancer 50 scrapes d’affilée  
 
-Limite **50 Mo**. Compresse la vidéo ou réduis l’image, puis réessaie.
+---
 
-## Suppression de jeu : certains fichiers restent
+## « Impossible de contacter le serveur local »
 
-Permissions disque, fichier ouvert ailleurs, ou chemin hors du dossier du XML (refusé volontairement). Les fichiers bloqués sont listés dans le message de l’outil — suppression manuelle si besoin.
+Le process Python est arrêté. Relance `Lancer.bat` / `app.py`.
 
-## `Lancer.bat` affiche des erreurs bizarres (`'cho' n’est pas…`)
+---
 
-Fins de ligne incorrectes (fichier modifié avec un éditeur incompatible).  
-**Solution** : re-télécharge `Lancer.bat` depuis le dépôt ou la release.
+## Médias OK dans l’outil, absents dans RetroBat
 
-## Installateur Windows échoue
+1. Redémarre ES / « Update Gamelists »  
+2. Vérifie `./images/…` à côté du XML  
+3. Contrôle le chemin dans le `gamelist.xml`  
 
-1. Relance `Installer.bat` en tant qu’utilisateur normal (souvent sans admin)
-2. Vérifie la connexion Internet (téléchargement Python / pip)
-3. Installe Python manuellement depuis [python.org](https://www.python.org/downloads/) (coche PATH), puis relance l’installateur
+---
 
 ## Toujours bloqué ?
 
-Note le message d’erreur exact du terminal et ouvre une [issue](https://github.com/Kraran/gamelist-media-editor/issues) avec :
-
-- Windows 10/11 (ou autre)
-- version de Python (`python --version`) si install manuelle
-- message complet
+1. Note le message exact (terminal + toast)  
+2. Ouvre une [issue](https://github.com/Kraran/gamelist-media-editor/issues) avec OS, version Python, version de l’outil (1.1.0)
