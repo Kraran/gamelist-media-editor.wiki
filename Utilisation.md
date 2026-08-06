@@ -4,90 +4,93 @@ Une fois le serveur démarré, ouvre [http://127.0.0.1:5050](http://127.0.0.1:50
 
 ## Interface
 
-- **À gauche** : liste des jeux (ordre alphabétique) + barre de recherche  
-- **À droite** : fiche du jeu sélectionné (médias + métadonnées)
+| Zone | Rôle |
+|------|------|
+| **Liste de jeux** (gauche) | Jeux triés par nom + barre de recherche |
+| **Filtres médias** | Afficher seulement les jeux sans image, vidéo, etc. |
+| **Éditeur** (droite) | Médias + métadonnées du jeu sélectionné |
+| **Outils** | Sauvegarde `.bak`, purge des `<region>` |
+| **Recharger** | Relit le `gamelist.xml` depuis le disque |
+| **Quitter** | Arrête le serveur et tente de fermer l’onglet |
 
-Clique sur un jeu dans la liste pour l’éditer.
+Clique un jeu dans la liste pour l’éditer.
 
----
+## Filtres « médias manquants »
+
+Sous la recherche, des pastilles permettent de ne garder que les jeux :
+
+- **Sans image** / **sans vidéo** / **sans marquee** / **sans manuel** / **sans boxback**
+- **Au moins un média manquant**
+
+Un petit **nombre** indique combien de jeux matchent (en tenant compte de la recherche).
 
 ## Médias (glisser-déposer)
 
-Zones disponibles pour chaque jeu :
+Zones : **Image**, **Vidéo**, **Marquee**, **Manuel (PDF)**, **Box Back**.
 
-| Zone | Balise XML | Dossier cible |
-|------|------------|---------------|
-| Image (capture) | `<image>` | `images/` |
-| Vidéo | `<video>` | `videos/` |
-| Marquee | `<marquee>` | `images/` |
-| Manuel | `<manual>` | `manuals/` |
-| Box back (dos de boîte) | `<boxback>` | `images/` |
+- Fichier depuis l’explorateur → glisser sur la zone
+- Image / média depuis le web → glisser l’image (ou coller une URL `http(s)` si supporté)
 
-### Depuis le disque
+L’outil copie le fichier dans le bon dossier (`images/`, `videos/`, `manuals/`), met à jour le XML, et **supprime l’ancien fichier** si le chemin change (ex. `.png` → `.jpg`).
 
-1. Ouvre l’Explorateur de fichiers  
-2. Glisse un fichier (PNG, JPG, MP4, PDF…) sur la zone voulue  
-3. Le fichier est copié et le XML est mis à jour tout de suite
+Limite de taille : **50 Mo** (fichier local ou téléchargement URL).
 
-### Depuis le web
-
-1. Ouvre une image (ou une page) dans un onglet du navigateur  
-2. Glisse l’image vers la zone de l’éditeur  
-3. L’outil télécharge le fichier et l’enregistre localement
-
-Tu peux aussi coller une **URL** si l’interface le propose pour ce champ.
-
----
+Le bouton **✕** retire la balise du XML **sans** supprimer le fichier sur le disque.
 
 ## Nom et description
 
-- **Name** : renomme le jeu (la liste se reclasse automatiquement par ordre alphabétique)
-- **Desc** : grand champ texte pour la description (`<desc>`)
-
-Pense à **enregistrer** (bouton Enregistrer / Ctrl+S selon l’interface) après modification du texte.
-
----
+- Champ **name** + bouton Enregistrer (ou Entrée)
+- Zone **desc** + bouton Enregistrer (ou **Ctrl+S** dans le champ)
 
 ## Métadonnées
 
-Champs modifiables en bas de la fiche :
+Champs modifiables :
 
-| Champ | Détail |
+| Champ | Notes |
 |-------|--------|
-| **rating** | Note entre `0` et `1` (ex. `0.85`) |
-| **releasedate** | Date de sortie (format EmulationStation, ex. `19901225T000000`) |
-| **developer** | Développeur |
-| **publisher** | Éditeur |
-| **family** | Famille / série |
-| **players** | Nombre de joueurs (ex. `1-2`) |
-| **lang** | Code langue sur 2 lettres (`fr`, `en`, `de`…) + `eu` (Europe) et `wr` (World). Un **drapeau** s’affiche à côté. |
-| **genre** | Liste déroulante **hiérarchique** : genre principal, puis sous-genre filtré |
+| `rating` | Entre 0 et 1 |
+| `releasedate` | Date de sortie |
+| `developer` / `publisher` | Texte libre |
+| `family` / `players` | Texte libre |
+| `lang` | Code pays 2 lettres + `eu`, `wr` — drapeau affiché à côté |
+| `genre` | Liste guidée (genre + sous-genre) |
 
----
+Bouton **Enregistrer les métadonnées** (ou **Ctrl+S** selon le focus).
 
-## Actions globales / dangereuses
+## Panneau Outils
 
-### Purger toutes les balises `<region>`
+Bouton **Outils** :
 
-Bouton en bas de page. **Demande confirmation.**  
-Supprime toutes les lignes `<region>...</region>` du fichier XML entier (utile si le scraper a rempli des régions inutiles).
+1. **Sauvegarder le gamelist.xml** → crée `gamelist.xml.bak` à côté du XML
+2. **Supprimer toutes les balises `<region>`** → confirmation + case optionnelle pour créer un `.bak` avant
 
-### Supprimer un jeu complètement
+## Supprimer un jeu
 
-Bouton à côté de la purge, **sur le jeu sélectionné**.  
-Après confirmation forte, l’outil :
+Bouton **Supprimer ce jeu** :
 
-1. supprime la **ROM** sur le disque ;  
-2. supprime les **médias** liés (image, vidéo, manuel, etc.) ;  
-3. retire l’entrée `<game>` du `gamelist.xml`.
+- confirmation obligatoire
+- case **créer une sauvegarde .bak** (cochée par défaut)
+- efface ROM + médias liés + entrée XML
 
-> ⚠️ **Irréversible.** Vérifie bien le jeu avant de confirmer.
+Irréversible (sauf restauration manuelle du `.bak`).
 
----
+## Recharger la liste
 
-## Bonnes pratiques
+Bouton **Recharger** : relit le XML depuis le disque sans redémarrer le serveur (utile si le fichier a été modifié ailleurs).
 
-1. Fais une **copie de sauvegarde** de ton dossier système (ou au moins du `gamelist.xml`) avant les suppressions en masse.  
-2. Garde le terminal ouvert tant que tu édites.  
-3. Après de grosses modifications, relance EmulationStation / RetroBat pour rafraîchir la liste.  
-4. Les chemins dans le XML restent **relatifs** (`./images/...`) : compatible RetroBat.
+## Raccourcis clavier
+
+| Raccourci | Action |
+|-----------|--------|
+| **↑** / **↓** | Jeu précédent / suivant (liste filtrée) |
+| **PageUp** / **PageDown** | Saut d’environ 10 jeux |
+| **Home** / **End** | Premier / dernier jeu visible |
+| **Ctrl+S** | Enregistrer (selon le champ focus, ou tout si éditeur ouvert) |
+| **Ctrl+F** ou **/** | Focus barre de recherche |
+| **Échap** | Fermer le panneau Outils / annuler une confirmation |
+
+Depuis la barre de recherche, **↓** entre dans la liste.
+
+## Quitter
+
+Bouton **Quitter** → confirmation → arrêt du serveur (la fenêtre de commande se ferme si lancée via `Lancer.bat`). L’onglet navigateur se ferme si le navigateur le permet.

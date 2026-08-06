@@ -1,4 +1,5 @@
-**Gamelist Media Editor**
+**Gamelist Media Editor**  
+*v1.0.2*
 
 - [Accueil](Home)
 - [Installation](Installation)
@@ -6,8 +7,3 @@
 - [Fonctionnalités](Fonctionnalités)
 - [FAQ](FAQ)
 - [Dépannage](Dépannage)
-
----
-
-[Code source](https://github.com/Kraran/gamelist-media-editor)  
-[Signaler un bug](https://github.com/Kraran/gamelist-media-editor/issues)

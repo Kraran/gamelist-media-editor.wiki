@@ -1,47 +1,65 @@
 # Fonctionnalités
 
+Documentation alignée sur la **v1.0.2**.
+
 ## Médias
 
 | Fonction | Description |
 |----------|-------------|
-| Glisser-déposer fichier | Depuis l’Explorateur Windows / Finder / gestionnaire de fichiers |
-| Glisser-déposer web | Image tirée d’un onglet navigateur → téléchargement auto |
-| Champs supportés | `image`, `video`, `marquee`, `manual`, `boxback` |
-| Création des dossiers | `images/`, `videos/`, `manuals/` créés si absents |
-| Chemins relatifs | Écriture en `./images/...` pour rester portable |
+| Glisser-déposer fichier | Image, vidéo, marquee, manuel PDF, boxback |
+| Glisser depuis le web | URL `http`/`https` → téléchargement local |
+| Limite de taille | **50 Mo** (fichier ou URL) |
+| Remplacement | L’ancien fichier média est supprimé si le chemin change |
+| Aperçu | Image, vidéo (lecteur), lien manuel PDF |
+| Retirer du XML | Bouton ✕ : retire la balise, **garde** le fichier disque |
 
-## Édition texte & métadonnées
-
-| Fonction | Description |
-|----------|-------------|
-| Renommage | Champ `name` — liste retriée alphabétiquement |
-| Description | Éditeur de texte pour `desc` |
-| Rating | 0 à 1 |
-| Releasedate, developer, publisher, family, players | Champs libres |
-| Lang | Codes ISO 2 lettres + `eu` / `wr` avec **drapeaux** colorés |
-| Genre | Sélection guidée (genre + sous-genre) parmi une liste fixe adaptée au rétrogaming |
-
-## Maintenance du gamelist
+## Liste et filtres
 
 | Fonction | Description |
 |----------|-------------|
-| Purge `<region>` | Supprime toutes les balises region du XML (confirmation) |
-| Suppression de jeu | ROM + tous les médias + entrée XML (confirmation) |
-| Sécurité chemins | Interdiction de sortir du dossier du XML (`..` bloqué) |
+| Tri alphabétique | Par `name` |
+| Recherche | Nom ou chemin ROM |
+| Filtres médias manquants | Sans image / vidéo / marquee / manuel / boxback / au moins un manquant |
+| Compteurs | Pastille numérique sur chaque filtre |
+| Recharger | Relit le `gamelist.xml` depuis le disque |
 
-## Confort d’usage
+## Métadonnées
+
+| Champ | Particularité |
+|-------|----------------|
+| `name` | Renommage + re-tri de la liste |
+| `desc` | Éditeur multiligne |
+| `rating` | 0 à 1 |
+| `releasedate`, `developer`, `publisher`, `family`, `players` | Texte |
+| `lang` | Codes pays + `eu` / `wr` + **drapeau** |
+| `genre` | Liste hiérarchique (genre / sous-genre) via `static/genres.json` |
+
+## Sécurité et sauvegardes
 
 | Fonction | Description |
 |----------|-------------|
-| Liste alphabétique | Tri par `name` |
-| Recherche | Filtre rapide dans la liste des jeux |
-| Serveur local | `127.0.0.1:5050` uniquement (pas exposé sur le réseau) |
-| Lanceur Windows | `Lancer.bat` coloré, messages d’erreur clairs |
-| Raccourci Bureau | Script PowerShell `Creer-Raccourci.ps1` |
-| Favicon / icône | SVG + génération PNG/ICO via `generate_icons.py` |
+| Sauvegarde manuelle `.bak` | Panneau Outils |
+| Case `.bak` avant purge / suppression de jeu | Dans la boîte de confirmation |
+| Chemins médias | Résolution sous le dossier du XML uniquement (anti path-traversal) |
+| Serveur | Écoute **127.0.0.1:5050** uniquement (pas d’accès réseau) |
+| Verrou XML | Écritures sérialisées |
 
-## Ce que l’outil ne fait pas
+## Actions globales
 
-- Il ne **télécharge pas** les ROMs ni ne scrappe ScreenScraper / autres bases.  
-- Il ne gère pas plusieurs `gamelist.xml` en même temps (un lancement = un fichier).  
-- Ce n’est **pas** un serveur public : reste sur ta machine.
+| Action | Description |
+|--------|-------------|
+| Purge `<region>` | Toutes les balises `<region>` de tous les jeux |
+| Suppression de jeu | ROM + médias + entrée XML |
+| Quitter | Arrêt propre du serveur (+ tentative fermeture onglet) |
+
+## Clavier et accessibilité
+
+- Navigation liste : flèches, PageUp/PageDown, Home/End
+- **Ctrl+S** enregistrement contextuel
+- **Ctrl+F** / **/** focus recherche
+- Attributs `aria` de base sur la liste et les filtres
+
+## Installation
+
+- **Setup Windows** : `Installer.bat` + Python auto (système, winget ou portable)
+- **Manuel** : `pip install -r requirements.txt` + `Lancer.bat` / `python app.py`

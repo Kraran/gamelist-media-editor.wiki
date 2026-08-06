@@ -2,36 +2,59 @@
 
 ## C’est accessible à un débutant en informatique ?
 
-Oui. Sous Windows : double-clic sur `Lancer.bat`, tu indiques (ou glisses) ton `gamelist.xml`, le navigateur s’ouvre. Ensuite c’est du glisser-déposer et des champs à remplir. Pas besoin de savoir coder ni d’éditer le XML à la main.
+Oui. Sous Windows, le plus simple est le **Setup** :
+
+1. Télécharger `GamelistMediaEditor-Windows-Setup-v1.0.2.zip` sur la [release](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.0.2)
+2. Double-clic sur `Installer.bat`
+3. Lancer le raccourci, indiquer (ou glisser) le `gamelist.xml`
+
+Ensuite : glisser-déposer et formulaires. Pas besoin de coder ni d’éditer le XML à la main.
 
 ## Est-ce que je peux ajouter des vidéos ?
 
-Oui. Zone **Vidéo** sur la fiche du jeu : glisse un fichier (MP4, etc.) ou une source web. Le fichier est placé dans `videos/` et la balise `<video>` est mise à jour.
+Oui. Zone **Vidéo** : glisse un fichier (`.mp4`, `.webm`…) ou une URL. Le fichier est copié dans `videos/` et le chemin est écrit dans le XML.
 
 ## Mes données partent-elles sur Internet ?
 
-Non. L’application tourne en local (`127.0.0.1`). Seul cas de connexion sortante : si **tu** glisses une image depuis une page web, l’outil la télécharge une fois pour l’enregistrer sur ton disque.
+Non. L’app tourne en **local** (`127.0.0.1`).  
+Exceptions volontaires :
 
-## Où sont enregistrés les fichiers médias ?
+- téléchargement d’un média si **tu** glisses une URL web ;
+- drapeaux de langue (images depuis flagcdn.com) ;
+- installateur Windows (téléchargement de Python si besoin).
 
-Dans les dossiers **à côté** du `gamelist.xml` que tu as indiqué au démarrage (`images/`, `videos/`, `manuals/`).
+## Où sont enregistrés les médias ?
 
-## Je peux l’utiliser avec RetroBat / Batocera / Recalbox ?
+À côté du `gamelist.xml` : `images/`, `videos/`, `manuals/` (créés si besoin). Les chemins dans le XML sont du type `./images/monjeu-image.png`.
 
-Oui pour tout système qui utilise un `gamelist.xml` au format EmulationStation. Testé surtout dans l’esprit **RetroBat** (chemins relatifs, dossiers images/videos/manuals).
+## RetroBat / Batocera / Recalbox ?
 
-## Comment revenir en arrière après une suppression de jeu ?
+Oui, dès qu’il y a un `gamelist.xml` au format EmulationStation. Pensé surtout pour **RetroBat** sous Windows.
 
-La suppression est définitive sur le disque. Garde une sauvegarde (copie du dossier système ou du XML + médias) avant d’utiliser cette fonction.
+## Comment annuler après une suppression de jeu ?
 
-## Le port 5000 est bloqué / erreur de socket sous Windows
+Si tu as coché la case **sauvegarde .bak** (par défaut) : restaure `gamelist.xml.bak` en `gamelist.xml`, et récupère les fichiers effacés depuis une autre sauvegarde si tu en as. Sinon, la suppression est définitive.
 
-L’appli utilise le port **5050** par défaut pour éviter ce problème fréquent sur Windows.
+## Port / erreur de socket sous Windows ?
 
-## Python n’est pas reconnu
+Le serveur utilise le port **5050** (pas 5000). Si le port est pris : ferme les autres instances de l’outil, ou change `port=5050` à la fin de `app.py`.
 
-Réinstalle Python en cochant **Add python.exe to PATH**, ferme toutes les fenêtres de terminal, puis relance `Lancer.bat`.
+## « Python n’est pas reconnu » / modules manquants
 
-## Puis-je modifier le code / le redistribuer ?
+**Avec le Setup Windows** : relance `Installer.bat`.
 
-Oui, licence **MIT**. Crédite le projet si tu le repartages.
+**En install manuelle** :
+
+```bash
+python -m pip install flask lxml requests
+```
+
+Sous Windows, réinstalle Python en cochant **Add python.exe to PATH**.
+
+## Limite de taille des médias ?
+
+**50 Mo** par fichier (local ou URL). Au-delà, un message d’erreur s’affiche.
+
+## Puis-je modifier / redistribuer le code ?
+
+Oui — licence **MIT**.
