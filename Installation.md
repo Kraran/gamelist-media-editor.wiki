@@ -1,6 +1,6 @@
 # Installation
 
-Version documentée : **1.0.2**
+Version documentée : **1.1.0**
 
 Deux méthodes : **Setup Windows** (recommandé) ou **installation manuelle**.
 
@@ -10,8 +10,8 @@ Deux méthodes : **Setup Windows** (recommandé) ou **installation manuelle**.
 
 Aucun Python à installer à la main : l’installateur s’en charge si besoin.
 
-1. Va sur la [release v1.0.2](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.0.2)
-2. Télécharge **`GamelistMediaEditor-Windows-Setup-v1.0.2.zip`**
+1. Va sur la [release v1.1.0](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.1.0)
+2. Télécharge **`GamelistMediaEditor-Windows-Setup-v1.1.0.zip`**
 3. Dézippe l’archive (dossier temporaire OK)
 4. Double-clique sur **`Installer.bat`**
 5. Choisis le dossier d’installation  
@@ -56,8 +56,8 @@ Menu Démarrer → **Gamelist Media Editor** → **Désinstaller**, puis supprim
 
 **Option A — ZIP source (release)**
 
-1. [Release v1.0.2](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.0.2)
-2. Télécharge **`gamelist-media-editor-v1.0.2-source.zip`**
+1. [Release v1.1.0](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.1.0)
+2. Télécharge **`gamelist-media-editor-v1.1.0-source.zip`**
 3. Dézippe où tu veux
 
 **Option B — Git**
@@ -67,7 +67,7 @@ git clone https://github.com/Kraran/gamelist-media-editor.git
 cd gamelist-media-editor
 ```
 
-### 2. Dépendances
+### 2. Installer les dépendances
 
 Dans le dossier du projet :
 
@@ -79,47 +79,36 @@ Paquets : `flask`, `lxml`, `requests`.
 
 ### 3. Lancer
 
-**Windows**
+**Windows** : double-clic sur **`Lancer.bat`**, puis chemin du `gamelist.xml`.
 
-1. Double-clic sur **`Lancer.bat`**
-2. Chemin du `gamelist.xml` (glisser-déposer possible)
-3. Navigateur → [http://127.0.0.1:5050](http://127.0.0.1:5050)
-
-**Ligne de commande (Windows / Linux / macOS)**
+**Tous OS** :
 
 ```bash
-python app.py
-# ou
-python app.py "D:\RetroBat\roms\amstradcpc\gamelist.xml"
+python app.py "C:\chemin\vers\gamelist.xml"
 ```
 
-### Raccourci Bureau (install manuelle Windows)
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\Creer-Raccourci.ps1
-```
+Ouvre [http://127.0.0.1:5050](http://127.0.0.1:5050).
 
 ---
 
 ## Structure des médias
 
-Les dossiers médias sont **à côté** du `gamelist.xml` (arborescence RetroBat) :
+Le fichier `gamelist.xml` est dans un dossier système (ex. `roms\snes\`). À côté, l’outil attend :
 
 ```
-roms/systeme/
-├── gamelist.xml
-├── images/          ← captures, marquees, boxback
-├── videos/          ← vidéos de preview
-├── manuals/         ← manuels PDF
-└── *.zip / *.dsk …  ← les ROMs
+snes/
+  gamelist.xml
+  images/     ← image, marquee, boxback…
+  videos/
+  manuals/
+  *.zip / ROMs
 ```
 
-L’outil crée les sous-dossiers manquants si besoin lors d’un upload.
+Les chemins enregistrés dans le XML sont relatifs (`./images/monjeu-image.png`).
 
 ---
 
-## Arrêter le serveur
+## Connexion Internet
 
-- Bouton **Quitter** dans l’interface (recommandé), ou
-- **Ctrl+C** dans la fenêtre de commande, ou
-- Fermer la fenêtre de commande
+- **Pas nécessaire** pour éditer médias / métadonnées à la main  
+- **Nécessaire** uniquement pour les boutons **ScreenScraper** et **Arcade DB**
