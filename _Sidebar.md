@@ -1,4 +1,4 @@
-**Gamelist Media Editor** · v1.1.0
+**Gamelist Media Editor** · v1.1.1
 
 - [Accueil](Home)
 - [Installation](Installation)
@@ -11,5 +11,5 @@
 ---
 
 [Code source](https://github.com/Kraran/gamelist-media-editor)  
-[Release v1.1.0](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.1.0)  
+[Release v1.1.1](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.1.1)  
 [Signaler un bug](https://github.com/Kraran/gamelist-media-editor/issues)
