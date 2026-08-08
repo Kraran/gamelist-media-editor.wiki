@@ -28,6 +28,16 @@ Souvent le port **5000** sous Windows. Ce projet utilise **5050**. Sinon :
 
 ---
 
+## La langue ne change pas
+
+1. Ouvre **Outils**  
+2. Choisis la langue  
+3. Clique bien **Appliquer la langue** (pas seulement le menu déroulant)  
+4. Recharge la page (**Ctrl+F5**) si besoin  
+5. Vérifie que le dossier `static/locales/` contient les fichiers `.json`
+
+---
+
 ## ScreenScraper / Arcade DB : « Aucun jeu trouvé »
 
 - Vérifie que la ROM est bien indiquée dans le XML (`path`)  
@@ -64,4 +74,4 @@ Le process Python est arrêté. Relance `Lancer.bat` / `app.py`.
 ## Toujours bloqué ?
 
 1. Note le message exact (terminal + toast)  
-2. Ouvre une [issue](https://github.com/Kraran/gamelist-media-editor/issues) avec OS, version Python, version de l’outil (1.1.0)
+2. Ouvre une [issue](https://github.com/Kraran/gamelist-media-editor/issues) avec OS, version Python, version de l’outil (**1.1.1**)
