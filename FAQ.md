@@ -18,7 +18,12 @@ Non. Ils téléchargent des **médias** et mettent à jour le **XML**. La ROM n�
 
 ## Où sont stockés mon login / mot de passe membre SS ?
 
-En local dans `screenscraper_config.json` (à côté de l’appli), **jamais** envoyé sur GitHub. Les identifiants *développeur* du logiciel sont intégrés dans le code (obfusqués).
+En local dans `screenscraper_config.json` (à côté de `app.py`), **pas** dans le cloud. Ne le partage pas et ne le commit pas sur Git.
+
+## Comment changer la langue de l’interface ? (1.1.1)
+
+**Outils → Langue →** choisir → **Appliquer la langue**.  
+13 langues sont disponibles. Le choix est mémorisé dans le navigateur.
 
 ## Puis-je travailler hors ligne ?
 
