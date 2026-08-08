@@ -1,52 +1,47 @@
 # Fonctionnalités
 
-Version documentée : **1.1.0**
+Version documentée : **1.1.1**
 
 ## Médias
 
-- Glisser-déposer **image**, **vidéo**, **marquee**, **manuel (PDF)**, **boxback**
-- Fichiers locaux ou URL `http(s)`
-- Limite **50 Mo**
-- Création auto des dossiers `images/`, `videos/`, `manuals/`
-- Remplacement : suppression de l’ancien fichier si le chemin change
-- Retrait de balise XML sans effacer le fichier disque
+- Glisser-déposer **image**, **vidéo**, **marquee**, **manuel**, **boxback**
+- Fichiers locaux ou URL `http` / `https`
+- Limite **50 Mo**, chemins sécurisés sous le dossier du gamelist
+- Suppression de l’ancien fichier média lors d’un remplacement (extension différente)
 
 ## Métadonnées
 
-- `name`, `desc`
-- `rating` (0–1), `releasedate`, `developer`, `publisher`, `family`, `players`
-- `lang` avec **drapeau** (pays, EU, World…)
-- `genre` hiérarchique (liste guidée)
+- **name**, **desc**, **genre** (hiérarchique via `genres.json`)
+- **rating** (0–1), **releasedate**, **developer**, **publisher**, **family**, **players**, **lang** (drapeaux)
 
-## Scrapers (1.1.0)
+## Scrapers (depuis 1.1.0)
 
-- **ScreenScraper** : hash ROM (y compris zip), recherche nom, candidats, boost membre optionnel
-- **Arcade Database** : romsets MAME / FBNeo, même UI de sélection de champs
-- Spinner de chargement, messages quota / erreur clairs
-- Espacement automatique des requêtes API
-
-## Liste et navigation
-
-- Tri alphabétique par `name`
-- Recherche texte
-- Filtres **médias manquants** + pastilles de comptage
-- Flèches, Page Up/Down, Home/End
-- **Ctrl+S**, **Ctrl+F** / **/**
-
-## Outils & sécurité
-
-- Sauvegarde manuelle `gamelist.xml.bak`
-- Purge de toutes les balises `<region>`
-- Suppression complète d’un jeu (ROM + médias + XML) avec confirmation
-- Case « créer un .bak » avant actions destructives
-- Chemins médias sécurisés (pas de sortie du dossier système)
-- Serveur local uniquement (`127.0.0.1:5050`)
-- Verrou d’écriture XML, cache de parse
+- **ScreenScraper** : hash ROM (y compris dans `.zip`), recherche nom, candidats, boost membre optionnel
+- **Arcade Database** : romsets MAME / FBNeo
+- Spinner de chargement, messages quota / rate-limit, throttling des appels
 
 ## Interface
 
-- Badge **nom du système** (dossier du gamelist) dans la barre
-- Panneau **Outils**
-- Bouton **Recharger** la liste
-- Bouton **Quitter** (arrête le serveur)
-- Favicon / icônes application
+- Filtre **médias manquants** + compteurs
+- Badge **nom du système** (dossier du XML)
+- Navigation clavier + raccourcis
+- Panneau **Outils** (langue, SS, backup, purge `<region>`)
+- Bouton **Recharger** la liste depuis le disque
+- Suppression de jeu (ROM + médias + XML) avec backup optionnel
+- Bouton **Quitter**
+
+## Interface multilingue (1.1.1)
+
+- **13 langues** pour l’UI et les messages serveur
+- Sélecteur dans **Outils** + bouton **Appliquer la langue**
+- Fichiers : `static/locales/*.json`
+- En-tête client `X-Locale` pour aligner les erreurs API
+
+Langues : Français, English, Español, Deutsch, Italiano, Português, Nederlands, Polski, Türkçe, Svenska, Norsk, Dansk, Русский.
+
+## Technique
+
+- Flask local (`127.0.0.1:5050` uniquement)
+- Verrou d’écriture XML, cache mtime
+- `APP_VERSION = 1.1.1` (bannière console + User-Agent unifié)
+- Licence **MIT**
