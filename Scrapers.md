@@ -1,6 +1,8 @@
+Version documentée : **1.1.1**
+
 # Scrapers (ScreenScraper & Arcade Database)
 
-Nouveauté de la **v1.1.0**.
+Nouveauté de la **v1.1.1**.
 
 Les deux scrapers partagent la **même interface** : recherche → éventuelle liste de candidats → cases à cocher par champ → application (téléchargement des médias + mise à jour du XML).
 
