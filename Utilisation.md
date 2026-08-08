@@ -1,6 +1,6 @@
 # Utilisation
 
-Version documentée : **1.1.0**
+Version documentée : **1.1.1**
 
 ## Interface
 
@@ -11,6 +11,18 @@ Après le lancement :
 3. **Éditeur à droite** : nom, médias, description, métadonnées, boutons **ScreenScraper** et **Arcade DB**
 
 Sélectionne un jeu dans la liste pour l’éditer.
+
+## Changer de langue (1.1.1)
+
+1. Ouvre **Outils** (engrenage)
+2. Section **Langue de l’interface**
+3. Choisis la langue dans la liste
+4. Clique **Appliquer la langue**
+
+Le choix est mémorisé dans le navigateur (`localStorage`).  
+Les messages d’erreur du serveur (quota, fichier introuvable, etc.) suivent aussi la langue choisie.
+
+Langues disponibles : **Français · English · Español · Deutsch · Italiano · Português · Nederlands · Polski · Türkçe · Svenska · Norsk · Dansk · Русский**.
 
 ## Filtres « médias manquants »
 
@@ -31,69 +43,40 @@ Limite : **50 Mo**.
 
 Le bouton **✕** retire la balise du XML **sans** supprimer le fichier sur le disque.
 
-## Scrapers (1.1.0)
+## Scrapers
 
 Voir la page dédiée **[Scrapers](Scrapers)**.
 
 En résumé :
 
 1. Sélectionne un jeu  
-2. Clique **ScreenScraper** (multi-système) ou **Arcade DB** (arcade / MAME)  
-3. Attends le spinner  
-4. Coche les champs à importer  
-5. **Appliquer la sélection**
-
-## Nom et description
-
-- Champ **name** + Enregistrer (ou Entrée)  
-- Zone **desc** + Enregistrer (ou **Ctrl+S**)
+2. Clique **ScreenScraper** ou **Arcade DB**  
+3. Attends (curseur de chargement)  
+4. Coche les champs à importer → **Appliquer**
 
 ## Métadonnées
 
-| Champ | Notes |
-|-------|--------|
-| `rating` | Entre 0 et 1 |
-| `releasedate` | Date de sortie |
-| `developer` / `publisher` | Texte libre |
-| `family` / `players` | Texte libre |
-| `lang` | Code 2 lettres + `eu`, `wr` — drapeau à côté |
-| `genre` | Liste guidée (genre + sous-genre) |
+Nom, description, genre (liste hiérarchique), note (0–1), date de sortie, développeur, éditeur, famille, joueurs, langue (code + drapeau).
+
+Enregistre avec les boutons **Sauver** / **Ctrl+S**.
 
 ## Panneau Outils
 
-Bouton **Outils** :
+- **Langue** de l’interface  
+- Identifiants **membre ScreenScraper** (boost optionnel)  
+- **Sauvegarde** manuelle `gamelist.xml.bak`  
+- **Purge** de toutes les balises `<region>` (avec confirmation)
 
-1. **Sauvegarder le gamelist.xml** → `gamelist.xml.bak`  
-2. **Supprimer toutes les balises `<region>`** → confirmation + case `.bak` optionnelle  
-3. **ScreenScraper — compte membre** (optionnel) : ssid + mot de passe pour le **boost** de quotas  
+## Raccourcis
 
-Les identifiants **développeur** (logiciel) sont déjà intégrés : tu n’as rien à saisir pour scraper.
-
-## Supprimer un jeu
-
-Bouton **Supprimer ce jeu** :
-
-- confirmation  
-- case **sauvegarde .bak** (recommandée)  
-- efface ROM + médias liés + entrée XML  
-
-Irréversible (sauf restauration du `.bak`).
-
-## Recharger la liste
-
-Bouton **Recharger** : relit le XML depuis le disque sans redémarrer le serveur.
-
-## Raccourcis clavier
-
-| Raccourci | Action |
-|-----------|--------|
-| **↑** / **↓** | Jeu précédent / suivant |
-| **PageUp** / **PageDown** | Saut ~10 jeux |
-| **Home** / **End** | Premier / dernier jeu visible |
-| **Ctrl+S** | Enregistrer |
-| **Ctrl+F** ou **/** | Focus recherche |
-| **Échap** | Fermer panneau / annuler |
+| Touche | Action |
+|--------|--------|
+| ↑ / ↓ | Jeu précédent / suivant |
+| Page Up / Page Down | Sauter dans la liste |
+| Home / End | Premier / dernier jeu |
+| Ctrl+S | Enregistrer (nom → desc → meta) |
+| Ctrl+F ou / | Focus recherche |
 
 ## Quitter
 
-Bouton **Quitter** → confirmation → arrêt du serveur (la console se ferme avec `Lancer.bat`).
+Bouton **Quitter** : arrête le serveur local. Avec `Lancer.bat`, la fenêtre console se ferme aussi.
