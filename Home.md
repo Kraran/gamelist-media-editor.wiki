@@ -1,6 +1,6 @@
 # Gamelist Media Editor — Wiki
 
-Bienvenue sur la documentation de **Gamelist Media Editor** (version **1.1.1**), un outil local pour éditer les médias et métadonnées d’un fichier `gamelist.xml` (RetroBat / EmulationStation).
+**Version documentée : 1.2.0**
 
 ## En deux mots
 
@@ -12,35 +12,43 @@ Application web **locale** (sur ton PC uniquement) qui te permet de :
 - renommer un jeu, éditer sa description et ses métadonnées ;
 - modifier genre, note, développeur, langue (avec drapeau), etc. ;
 - **changer la langue de l’interface** (13 langues) ;
+- **ouvrir un autre `gamelist.xml`** sans redémarrer (explorateur intégré) ;
 - sauvegarder un `.bak`, purger les balises `<region>`, supprimer un jeu (ROM + médias + XML) ;
-- quitter proprement serveur + navigateur.
+- consulter l’**À propos** (logo en haut à gauche) ;
+- quitter proprement serveur + navigateur (**⏻ Quitter**).
 
 Tout est sauvegardé **directement** dans ton `gamelist.xml`. Aucun cloud obligatoire.
 
 ## Installation rapide (Windows)
 
-1. Télécharge **`GamelistMediaEditor-Windows-Setup-v1.1.1.zip`** sur la [page Releases](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.1.1)
-2. Dézippe → double-clic sur **`Installer.bat`**
-3. Choisis le dossier d’installation
-4. Lance le raccourci **Gamelist Media Editor**
-5. Indique (ou glisse) ton `gamelist.xml`
-6. Ouvre [http://127.0.0.1:5050](http://127.0.0.1:5050)
+### Recommandé — exécutable autonome
+
+1. Télécharge **`gamelist-media-editor-v1.2.0.zip`** sur la [page Releases](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.2.0)
+2. Dézippe → double-clic sur **`GamelistMediaEditor.exe`**
+3. Le navigateur s’ouvre sur [http://127.0.0.1:5050](http://127.0.0.1:5050)
+4. Utilise **📂 Gamelist…** pour ouvrir ton `gamelist.xml` (proposé automatiquement au premier lancement)
+
+Optionnel : glisse un `gamelist.xml` sur le `.exe` pour l’ouvrir tout de suite.
+
+### Alternative — source Python
+
+Voir [Installation](Installation).
 
 ## Navigation
 
 | Page | Contenu |
-|------|---------|
-| [Installation](Installation) | Setup Windows, install manuelle, structure des médias |
-| [Utilisation](Utilisation) | Interface, langue, filtres, médias, métadonnées, outils, raccourcis |
+| --- | --- |
+| [Installation](Installation) | Exe Windows, source Python, structure des médias |
+| [Utilisation](Utilisation) | Interface, ouvrir un gamelist, filtres, médias, outils, raccourcis |
 | [Scrapers](Scrapers) | ScreenScraper et Arcade Database |
-| [Fonctionnalités](Fonctionnalités) | Liste détaillée (v1.1.1) |
+| [Fonctionnalités](Fonctionnalités) | Liste détaillée (v1.2.0) |
 | [FAQ](FAQ) | Questions fréquentes |
 | [Dépannage](Dépannage) | Erreurs courantes et solutions |
 
 ## Liens utiles
 
 - **Code source** : [github.com/Kraran/gamelist-media-editor](https://github.com/Kraran/gamelist-media-editor)
-- **Releases** : [v1.1.1](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.1.1)
+- **Releases** : [v1.2.0](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.2.0)
 - **Licence** : MIT
 - **Interface** : [http://127.0.0.1:5050](http://127.0.0.1:5050) (après démarrage)
 
@@ -48,4 +56,6 @@ Tout est sauvegardé **directement** dans ton `gamelist.xml`. Aucun cloud obliga
 
 Conçu pour les collectionneurs **RetroBat** / **EmulationStation** qui veulent finaliser proprement les jeux mal scrapés, sans éditer le XML à la main.
 
-Accessible aux débutants : double-clic sur le raccourci (ou `Lancer.bat`), puis glisser-déposer ou scrape dans le navigateur.
+Accessible aux débutants : double-clic sur l’exe, puis **Gamelist…** et glisser-déposer / scrape dans le navigateur.
+
+**Gamelist Media Editor** · v1.2.0
