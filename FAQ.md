@@ -1,42 +1,36 @@
 # FAQ
 
-## C’est accessible sans être informaticien ?
+Version documentée : **1.2.0**
 
-Oui. Sous Windows, le **Setup** installe Python si besoin. Ensuite : raccourci → chemin du `gamelist.xml` → navigateur → glisser-déposer ou boutons scrape.
+### Faut-il Python ?
 
-## Faut-il un compte ScreenScraper ?
+Non si tu utilises **`GamelistMediaEditor.exe`** (release 1.2.0).  
+Oui seulement pour lancer depuis les sources (`pip install -r requirements.txt`).
 
-**Non** pour scraper. Un compte **membre** est **optionnel** (Outils) pour augmenter les quotas (boost).
+### Dois-je indiquer le gamelist au démarrage ?
 
-## Arcade DB, c’est pour tous les systèmes ?
+Non. L’app démarre vide : ouvre un fichier via **📂 Gamelist…**.  
+Tu peux aussi glisser un `gamelist.xml` sur l’exe, ou passer le chemin en argument.
 
-Non. C’est optimisé pour l’**arcade** (noms de ROM MAME). Pour SNES, Amiga, etc., utilise **ScreenScraper**.
+### Est-ce que ça vérifie les ROM avec Batocera / RetroBat ?
 
-## Les scrapers modifient-ils mes ROMs ?
+Non. L’outil édite le **`gamelist.xml` et les médias** ; il ne valide pas la compatibilité des ROM avec un core d’émulateur.
 
-Non. Ils téléchargent des **médias** et mettent à jour le **XML**. La ROM n’est pas réécrite (sauf si tu utilises « Supprimer ce jeu »).
+### Puis-je ajouter des vidéos ?
 
-## Où sont stockés mon login / mot de passe membre SS ?
+Oui : glisser-déposer un fichier vidéo (ou une URL) dans la zone **Vidéo**, ou via le scrape ScreenScraper / Arcade DB.
 
-En local dans `screenscraper_config.json` (à côté de `app.py`), **pas** dans le cloud. Ne le partage pas et ne le commit pas sur Git.
+### Où sont les identifiants ScreenScraper ?
 
-## Comment changer la langue de l’interface ? (1.1.1)
+Les clés **développeur** (application) sont intégrées.  
+Ton login **membre** (boost) se configure dans **Outils** et est stocké localement dans `screenscraper_config.json` à côté de l’exe.
 
-**Outils → Langue →** choisir → **Appliquer la langue**.  
-13 langues sont disponibles. Le choix est mémorisé dans le navigateur.
+### L’app est-elle multilingue ?
 
-## Puis-je travailler hors ligne ?
+Oui, **13 langues**. **Outils → Langue → Appliquer**.
 
-Oui pour l’édition manuelle. Les boutons ScreenScraper / Arcade DB nécessitent Internet.
+### Les données partent-elles sur Internet ?
 
-## Ça marche avec Batocera / Recalbox ?
+Seulement si tu lances un **scrape** (ScreenScraper ou Arcade Database). Sinon, tout reste sur ta machine (`127.0.0.1`).
 
-Le format `gamelist.xml` EmulationStation est le même principe. L’outil est validé surtout avec **RetroBat** sous Windows ; sur d’autres OS, lance `python app.py` en pointant le XML.
-
-## Le port 5050 est déjà pris ?
-
-Ferme une autre instance de l’éditeur, ou change `port=5050` à la fin de `app.py`.
-
-## Comment revenir en arrière après une erreur ?
-
-Utilise un **`gamelist.xml.bak`** (Outils → Sauvegarder, ou case à cocher avant purge / suppression). Restaure en renommant le `.bak`.
+**Gamelist Media Editor** · v1.2.0
