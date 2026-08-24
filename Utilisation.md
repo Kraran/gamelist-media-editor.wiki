@@ -1,82 +1,73 @@
 # Utilisation
 
-Version documentée : **1.1.1**
+Version documentée : **1.2.0**
+
+## Démarrage
+
+1. Lance **`GamelistMediaEditor.exe`** (ou `Lancer.bat` / `python app.py`)
+2. Le navigateur s’ouvre sur [http://127.0.0.1:5050](http://127.0.0.1:5050)
+3. Si aucun gamelist n’est chargé, l’écran invite à ouvrir un fichier et le dialogue **📂 Gamelist…** peut s’ouvrir tout seul
+
+### Ouvrir un gamelist.xml
+
+- Bouton **📂 Gamelist…** dans l’en-tête
+- Explorateur de dossiers intégré (dossiers, fichiers `.xml`, lecteur Windows, dossier parent)
+- Liste des **fichiers récents**
+- Double-clic sur un `gamelist.xml` pour l’ouvrir
+- Ou colle le chemin complet dans le champ texte
+
+Tu peux **changer de système** (autre `gamelist.xml`) à tout moment sans redémarrer l’application.
 
 ## Interface
 
-Après le lancement :
-
-1. **Barre du haut** : titre, nombre de jeux, **nom du système** (dossier du gamelist), boutons Recharger / Outils / Quitter  
-2. **Liste à gauche** : recherche + filtres « médias manquants »  
-3. **Éditeur à droite** : nom, médias, description, métadonnées, boutons **ScreenScraper** et **Arcade DB**
-
-Sélectionne un jeu dans la liste pour l’éditer.
-
-## Changer de langue (1.1.1)
-
-1. Ouvre **Outils** (engrenage)
-2. Section **Langue de l’interface**
-3. Choisis la langue dans la liste
-4. Clique **Appliquer la langue**
-
-Le choix est mémorisé dans le navigateur (`localStorage`).  
-Les messages d’erreur du serveur (quota, fichier introuvable, etc.) suivent aussi la langue choisie.
-
-Langues disponibles : **Français · English · Español · Deutsch · Italiano · Português · Nederlands · Polski · Türkçe · Svenska · Norsk · Dansk · Русский**.
-
-## Filtres « médias manquants »
-
-Au-dessus de la liste : **Tous**, **Sans image**, **Sans vidéo**, **Sans marquee**, **Sans manuel**, **Sans boxback**, **Un média manquant**.
-
-La pastille indique le **nombre** de jeux concernés (en tenant compte de la recherche).
+| Zone | Rôle |
+|------|------|
+| En-tête | Logo / **À propos**, nom du système, compteur de jeux, Gamelist…, Outils, Recharger, Supprimer le jeu, **⏻ Quitter** |
+| Liste gauche | Recherche, filtres « médias manquants », liste alphabétique |
+| Zone centrale | Éditeur du jeu sélectionné : médias + métadonnées |
 
 ## Médias (glisser-déposer)
 
-Zones : **Image**, **Vidéo**, **Marquee**, **Manuel (PDF)**, **Box Back**.
+Pour chaque champ (**image**, **vidéo**, **marquee**, **manuel**, **boxback**) :
 
-- Fichier depuis l’explorateur → glisser sur la zone  
-- Depuis le web → glisser une image ou fournir une URL `http(s)`
+- glisse un fichier local, **ou**
+- glisse une URL image/vidéo depuis le navigateur
 
-L’outil copie le fichier dans le bon dossier, met à jour le XML, et **supprime l’ancien fichier** si le chemin change (ex. `.png` → `.jpg`).
-
-Limite : **50 Mo**.
-
-Le bouton **✕** retire la balise du XML **sans** supprimer le fichier sur le disque.
-
-## Scrapers
-
-Voir la page dédiée **[Scrapers](Scrapers)**.
-
-En résumé :
-
-1. Sélectionne un jeu  
-2. Clique **ScreenScraper** ou **Arcade DB**  
-3. Attends (curseur de chargement)  
-4. Coche les champs à importer → **Appliquer**
+Les fichiers sont copiés sous `images/`, `videos/` ou `manuals/` avec un nom basé sur la ROM.
 
 ## Métadonnées
 
-Nom, description, genre (liste hiérarchique), note (0–1), date de sortie, développeur, éditeur, famille, joueurs, langue (code + drapeau).
+- **Nom** : champ + bouton Enregistrer
+- **Description** : zone de texte
+- **Genre** : liste principale + sous-genre
+- **Note** (0–1), date de sortie, développeur, éditeur, famille, joueurs, langue (code + drapeau)
 
-Enregistre avec les boutons **Sauver** / **Ctrl+S**.
+Raccourci **Ctrl+S** pour enregistrer les métadonnées courantes.
 
-## Panneau Outils
+## Filtres « médias manquants »
 
-- **Langue** de l’interface  
-- Identifiants **membre ScreenScraper** (boost optionnel)  
-- **Sauvegarde** manuelle `gamelist.xml.bak`  
-- **Purge** de toutes les balises `<region>` (avec confirmation)
+Pastilles sous la recherche : Tous / sans image / sans vidéo / etc.  
+Le chiffre indique combien de jeux matchent le filtre.
 
-## Raccourcis
+## Outils (⚙)
+
+- **Langue** de l’interface (13 langues) → Appliquer
+- Identifiants **ScreenScraper** (boost membre optionnel)
+- Sauvegarde manuelle **`.bak`**
+- Purge de toutes les balises `<region>`
+
+## Raccourcis clavier
 
 | Touche | Action |
 |--------|--------|
-| ↑ / ↓ | Jeu précédent / suivant |
-| Page Up / Page Down | Sauter dans la liste |
+| ↑ / ↓ | Naviguer dans la liste |
+| Page Up / Down | Sauter dans la liste |
 | Home / End | Premier / dernier jeu |
-| Ctrl+S | Enregistrer (nom → desc → meta) |
-| Ctrl+F ou / | Focus recherche |
+| Ctrl+F | Focus recherche |
+| Ctrl+S | Enregistrer métadonnées |
 
 ## Quitter
 
-Bouton **Quitter** : arrête le serveur local. Avec `Lancer.bat`, la fenêtre console se ferme aussi.
+Bouton **⏻ Quitter** (rouge) : arrête le serveur local. Tu peux ensuite fermer l’onglet du navigateur.
+
+**Gamelist Media Editor** · v1.2.0
