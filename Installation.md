@@ -1,44 +1,50 @@
 # Installation
 
-Version documentée : **1.1.1**
+Version documentée : **1.2.0**
 
-Deux méthodes : **Setup Windows** (recommandé) ou **installation manuelle**.
+Trois méthodes : **exécutable Windows** (recommandé), **source Python**, ou ancien **Setup Windows** (versions ≤ 1.1.x).
 
-## Option A — Setup Windows (recommandé)
+## Option A — Exécutable Windows (recommandé)
 
-1. Va sur la [release v1.1.1](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.1.1)
-2. Télécharge **`GamelistMediaEditor-Windows-Setup-v1.1.1.zip`**
-3. Décompresse le zip
-4. Lance **`Installer.bat`**
-5. Choisis un dossier d’installation (ex. `C:\Tools\GamelistMediaEditor`)
+1. Va sur la [release v1.2.0](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.2.0)
+2. Télécharge **`gamelist-media-editor-v1.2.0.zip`**
+3. Décompresse le zip où tu veux
+4. Lance **`GamelistMediaEditor.exe`**
 
-L’installateur :
+Le navigateur s’ouvre sur [http://127.0.0.1:5050](http://127.0.0.1:5050).  
+**Aucun Python à installer.** Aucun chemin à saisir dans la console.
 
-- copie l’application ;
-- installe **Python** si besoin (système, winget ou portable) ;
-- installe `flask`, `lxml`, `requests` ;
-- crée des raccourcis Bureau et Menu Démarrer.
+Au premier lancement, l’app propose d’ouvrir un `gamelist.xml` via **📂 Gamelist…**.
 
-Ensuite : double-clic sur le raccourci → indique ton `gamelist.xml` → ouvre [http://127.0.0.1:5050](http://127.0.0.1:5050).
+### Compiler l’exe toi-même (développeurs)
 
-## Option B — Installation manuelle
+Sur Windows avec Python 3.9+ :
 
-1. [Release v1.1.1](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.1.1)
-2. Télécharge **`gamelist-media-editor-v1.1.1-source.zip`** (ou clone le dépôt)
-3. Installe **Python 3.9+** depuis [python.org](https://www.python.org/downloads/) (coche *Add to PATH*)
-4. Dans le dossier de l’app :
+```bat
+BUILD_EXE.bat
+```
 
-```bash
+Sortie : `dist\GamelistMediaEditor.exe`
+
+## Option B — Installation manuelle (Python)
+
+1. Télécharge le **source** depuis la [release](https://github.com/Kraran/gamelist-media-editor/releases/latest) ou clone le dépôt
+2. Installe **Python 3.9+** depuis [python.org](https://www.python.org/downloads/) (coche *Add to PATH*)
+3. Dans le dossier de l’app :
+
+```bat
 python -m pip install -r requirements.txt
 ```
 
-5. Lance **`Lancer.bat`** (Windows) ou :
+4. Lance **`Lancer.bat`** (Windows) ou :
 
-```bash
-python app.py "C:\chemin\vers\gamelist.xml"
+```bat
+python app.py
 ```
 
-6. Ouvre [http://127.0.0.1:5050](http://127.0.0.1:5050)
+Optionnel : `python app.py "C:\chemin\vers\gamelist.xml"` pour ouvrir un fichier tout de suite.
+
+5. Ouvre [http://127.0.0.1:5050](http://127.0.0.1:5050)
 
 ## Structure des médias attendue
 
@@ -55,11 +61,13 @@ roms\snes\
 
 L’outil lit le XML et écrit les fichiers relatifs (`./images/…`, `./videos/…`, etc.).
 
-## Mise à jour depuis 1.1.0
+## Mise à jour vers 1.2.0
 
-- Réinstalle via le **Setup v1.1.1**, ou
-- Remplace les fichiers de l’app (surtout `app.py`, `static/`, `templates/`)
+- Remplace l’ancien dossier par le contenu du zip **v1.2.0**, **ou**
+- Relance `BUILD_EXE.bat` si tu compiles toi-même
 
-**Important (1.1.1)** : conserve le dossier **`static/locales/`** (13 fichiers de langue). Sans lui, l’interface reste en français de secours.
+Conserve éventuellement ton fichier local `screenscraper_config.json` (identifiants membre SS) s’il est à côté de l’exe / de `app.py`.
 
 Aucune migration de `gamelist.xml` n’est nécessaire.
+
+**Gamelist Media Editor** · v1.2.0
