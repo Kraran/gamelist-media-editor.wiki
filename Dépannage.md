@@ -1,77 +1,47 @@
 # Dépannage
 
-## `ModuleNotFoundError: No module named 'flask'`
+Version documentée : **1.2.0**
 
-```bash
+### « ModuleNotFoundError: flask »
+
+Tu lances les **sources** sans dépendances :
+
+```bat
 python -m pip install -r requirements.txt
 ```
 
-ou : `python -m pip install flask lxml requests`
+Ou utilise l’**exe** de la release 1.2.0 (pas besoin de Python).
 
----
+### Le port 5050 est déjà utilisé / accès socket refusé
 
-## « Une tentative d’accès à un socket de manière interdite… »
+Ferme une ancienne instance (bouton **Quitter** ou Task Manager), ou redémarre le PC. Une seule instance à la fois.
 
-Souvent le port **5000** sous Windows. Ce projet utilise **5050**. Sinon :
+### Aucun jeu dans la liste
 
-1. Ferme les autres instances  
-2. Vérifie l’antivirus  
-3. Change le port dans `app.py` en dernier recours  
+1. Ouvre un `gamelist.xml` valide via **📂 Gamelist…**
+2. Vérifie que le fichier contient bien des balises `<game>`
+3. Clique **Recharger**
 
----
+### Scrape ScreenScraper « jeu non trouvé » / 404
 
-## Page blanche / navigateur ne s’ouvre pas
+- Vérifie le dossier système (ex. `amiga500` sous `roms\`)
+- Essaie un autre candidat dans la liste
+- Vérifie le quota / login membre dans **Outils**
+- L’API SS est parfois lente ou saturée : réessaie plus tard
 
-1. Ouvre [http://127.0.0.1:5050](http://127.0.0.1:5050) à la main  
-2. Garde la fenêtre `Lancer.bat` ouverte  
-3. Lis l’éventuelle erreur dans la console  
+### L’interface reste en anglais / français partiel
 
----
+Vérifie que le dossier **`static/locales/`** est présent (13 fichiers `.json`).  
+**Outils → Langue → Appliquer**, puis Ctrl+F5.
 
-## La langue ne change pas
+### L’exe ne démarre pas
 
-1. Ouvre **Outils**  
-2. Choisis la langue  
-3. Clique bien **Appliquer la langue** (pas seulement le menu déroulant)  
-4. Recharge la page (**Ctrl+F5**) si besoin  
-5. Vérifie que le dossier `static/locales/` contient les fichiers `.json`
+- Antivirus : autorise l’exe (PyInstaller)
+- Lance depuis une console pour voir les messages d’erreur
+- Rebuild avec `BUILD_EXE.bat` si tu as modifié le code
 
----
+### Après une mise à jour, ancien comportement
 
-## ScreenScraper / Arcade DB : « Aucun jeu trouvé »
+Vide le cache navigateur (**Ctrl+F5**) ou ouvre une fenêtre privée.
 
-- Vérifie que la ROM est bien indiquée dans le XML (`path`)  
-- **Arcade DB** : le nom de fichier doit être un romset MAME (`mslug`, pas « Metal Slug »)  
-- **ScreenScraper** : hash parfois impossible (format rare) → le fallback nom propose des candidats  
-- Vérifie le **dossier système** (badge en haut) : un mauvais mapping peut limiter les résultats SS  
-
----
-
-## Message quota / threads / « trop de requêtes »
-
-Les APIs limitent le débit. L’outil affiche un toast **orange** et espace déjà les appels.
-
-- Attends 30–60 secondes  
-- Pour ScreenScraper : renseigne un **compte membre** dans Outils (boost)  
-- Évite de lancer 50 scrapes d’affilée  
-
----
-
-## « Impossible de contacter le serveur local »
-
-Le process Python est arrêté. Relance `Lancer.bat` / `app.py`.
-
----
-
-## Médias OK dans l’outil, absents dans RetroBat
-
-1. Redémarre ES / « Update Gamelists »  
-2. Vérifie `./images/…` à côté du XML  
-3. Contrôle le chemin dans le `gamelist.xml`  
-
----
-
-## Toujours bloqué ?
-
-1. Note le message exact (terminal + toast)  
-2. Ouvre une [issue](https://github.com/Kraran/gamelist-media-editor/issues) avec OS, version Python, version de l’outil (**1.1.1**)
+**Gamelist Media Editor** · v1.2.0
