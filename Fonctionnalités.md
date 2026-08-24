@@ -1,47 +1,46 @@
 # Fonctionnalités
 
-Version documentée : **1.1.1**
+Version documentée : **1.2.0**
 
-## Médias
+## Médias & métadonnées
 
-- Glisser-déposer **image**, **vidéo**, **marquee**, **manuel**, **boxback**
-- Fichiers locaux ou URL `http` / `https`
-- Limite **50 Mo**, chemins sécurisés sous le dossier du gamelist
-- Suppression de l’ancien fichier média lors d’un remplacement (extension différente)
+- Glisser-déposer **image**, **video**, **marquee**, **manual**, **boxback** (fichier ou URL)
+- Édition **name**, **desc**, **genre** (hiérarchique), **rating**, **releasedate**, **developer**, **publisher**, **family**, **players**, **lang** (drapeaux)
+- Suppression du tag média XML (fichier disque conservé) ou suppression complète du jeu
 
-## Métadonnées
+## Scrapers
 
-- **name**, **desc**, **genre** (hiérarchique via `genres.json`)
-- **rating** (0–1), **releasedate**, **developer**, **publisher**, **family**, **players**, **lang** (drapeaux)
+- **ScreenScraper** (hash + nom + candidats + boost membre optionnel)
+- **Arcade Database** (romsets MAME)
+- Throttle et messages de quota localisés
 
-## Scrapers (depuis 1.1.0)
+## Liste & navigation
 
-- **ScreenScraper** : hash ROM (y compris dans `.zip`), recherche nom, candidats, boost membre optionnel
-- **Arcade Database** : romsets MAME / FBNeo
-- Spinner de chargement, messages quota / rate-limit, throttling des appels
+- Tri alphabétique par nom
+- Filtres « médias manquants » avec compteurs
+- Recherche, flèches clavier, Page Up/Down, Home/End
+- Badge **système** (dossier du gamelist) dans l’en-tête
+
+## Session & fichiers
+
+- Démarrage **sans** gamelist obligatoire
+- **Ouvrir un autre gamelist.xml** sans redémarrer (explorateur + récents)
+- **Recharger** la liste depuis le disque
+- Sauvegarde **`.bak`** manuelle ; option backup avant purge / suppression
+- Purge globale des balises `<region>`
 
 ## Interface
 
-- Filtre **médias manquants** + compteurs
-- Badge **nom du système** (dossier du XML)
-- Navigation clavier + raccourcis
-- Panneau **Outils** (langue, SS, backup, purge `<region>`)
-- Bouton **Recharger** la liste depuis le disque
-- Suppression de jeu (ROM + médias + XML) avec backup optionnel
-- Bouton **Quitter**
-
-## Interface multilingue (1.1.1)
-
-- **13 langues** pour l’UI et les messages serveur
-- Sélecteur dans **Outils** + bouton **Appliquer la langue**
-- Fichiers : `static/locales/*.json`
-- En-tête client `X-Locale` pour aligner les erreurs API
-
-Langues : Français, English, Español, Deutsch, Italiano, Português, Nederlands, Polski, Türkçe, Svenska, Norsk, Dansk, Русский.
+- **13 langues** (FR, EN, ES, DE, IT, PT, NL, PL, TR, SV, NO, DA, RU)
+- Dialogue **À propos** (logo en-tête)
+- Bouton **⏻ Quitter** (style rouge plein)
+- Favicon / icône application
 
 ## Technique
 
-- Flask local (`127.0.0.1:5050` uniquement)
-- Verrou d’écriture XML, cache mtime
-- `APP_VERSION = 1.1.1` (bannière console + User-Agent unifié)
-- Licence **MIT**
+- Écoute **127.0.0.1:5050** uniquement
+- Chemins médias sécurisés (pas de path traversal)
+- Limite upload 50 Mo, verrou d’écriture XML
+- Build Windows : **PyInstaller** (`BUILD_EXE.bat`)
+
+**Gamelist Media Editor** · v1.2.0
