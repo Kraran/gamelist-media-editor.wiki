@@ -1,6 +1,6 @@
 # Fonctionnalités
 
-Version documentée : **1.5.0**
+Version documentée : **1.6.0**
 
 ## Médias
 
@@ -23,6 +23,7 @@ Version documentée : **1.5.0**
 - **Un bouton Scraper**, source choisie par système (Arcade Database pour l’arcade, Steam pour `steam`, ScreenScraper sinon), menu pour en forcer une autre (retenue par système)
 - **Comparaison** actuel / proposé avec images ; seul ce qui manque est coché ; préréglages *Compléter*, *Tout remplacer*, *Rien*
 - Aperçus téléchargés une fois et réutilisés à l’application (quota ScreenScraper)
+- **Scrape par lot** : jeux cochés (case, `Ctrl`/`Maj`+clic, `X`) ou affichés ; compléter ou remplacer, champs au choix, progression avec arrêt, rapport (mis à jour, incertains à choisir ensuite, erreurs)
 - ScreenScraper (hash + nom, types configurables, boost membre, tous les systèmes RetroBat)
 - Arcade Database (PCB / Cabinet / Flyer / Decal, système arcade)
 - Steam (trailer FR, 720p / 480p, limite 50 Mo)
@@ -46,7 +47,7 @@ Version documentée : **1.5.0**
 
 ## Interface
 
-- Thème sombre, polices et icônes intégrées (fonctionne hors ligne)
+- Thème **sombre** (par défaut), **clair** ou **comme le système** (Réglages › Général) ; polices et icônes intégrées (fonctionne hors ligne)
 - **Réglages** : langue, ScreenScraper, sources de scrape, médias requis, raccourcis ; gardés dans `ui_settings.json` à côté de l’exe
 - **Clavier** : `J`/`K`, `N`, `S`, `Ctrl+S`, `Ctrl+F`, `?`
 - 13 langues
@@ -57,6 +58,6 @@ Version documentée : **1.5.0**
 - `127.0.0.1:5050` uniquement ; requêtes d’autres sites (CSRF) et en-têtes `Host` étrangers refusés
 - Chaque action vise le jeu par son `<path>` : si le XML a changé entre-temps, elle atteint le bon jeu ou est refusée
 - Limite 50 Mo, écritures du XML sérialisées et atomiques
-- Tests automatiques (Windows / Linux, navigateur) et exe construit par la CI ; exe sur la [release](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.5.0)
+- Tests automatiques (Windows / Linux, navigateur) et exe construit par la CI ; exe sur la [release](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.6.0)
 
-**Gamelist Media Editor** · v1.5.0
+**Gamelist Media Editor** · v1.6.0
