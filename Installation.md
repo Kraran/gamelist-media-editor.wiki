@@ -1,11 +1,11 @@
 # Installation
 
-Version documentée : **1.4.0**
+Version documentée : **1.7.0**
 
 ## Option A — Exécutable Windows (recommandé)
 
-1. Ouvre la [release v1.4.0](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.4.0)
-2. Télécharge **`GamelistMediaEditor-Windows-v1.4.0.zip`**
+1. Ouvre la [release v1.7.0](https://github.com/Kraran/gamelist-media-editor/releases/tag/v1.7.0)
+2. Télécharge **`GamelistMediaEditor-Windows-v1.7.0.zip`**
 3. Décompresse où tu veux
 4. Lance **`GamelistMediaEditor.exe`**
 
@@ -35,7 +35,7 @@ La CI GitHub construit aussi l’exe à chaque push et le joint au run (14 jours
 python -m pip install -r requirements.txt
 ```
 
-Dépendances : Flask, lxml, requests, Pillow.
+Dépendances : Flask, lxml, requests, Pillow, Send2Trash.
 
 4. `Lancer.bat` ou `python app.py`  
    Optionnel : `python app.py "C:\chemin\vers\gamelist.xml"`  
@@ -62,16 +62,28 @@ Les fichiers **Pad2Key** (`.keys`) vont **à côté de la ROM**, pas dans `image
 | Fichier / dossier | Rôle |
 |---|---|
 | `screenscraper_config.json` | Compte membre ScreenScraper, région, types de médias |
+| `recent_gamelists.json` | Les derniers gamelists ouverts (fenêtre Gamelist…) |
+| `ui_settings.json` | Thème, langue, sources de scrape et médias requis par système |
 | `cache\thumbs\` | Miniatures de la liste (recréées à la demande) |
 | `cache\remote\` | Images proposées par un scrape, gardées un jour (pas de second téléchargement) |
+| `cache\ss-api\` | Réponses ScreenScraper gardées (30 jours par défaut) : rescraper ne consomme pas de quota |
+| `state\batches\` | Lots de scrape à reprendre (*Dernier lot*) |
+
+À côté de chaque gamelist, `.gme-backups\` garde les sauvegardes datées et les originaux des images modifiées.
 
 Le dossier `cache` peut être supprimé sans risque.
 
-## Mise à jour 1.3.0 → 1.4.0
+## Mise à jour vers 1.7.0
 
-- Remplace les fichiers de l’app (garde `screenscraper_config.json`)
-- En source : `python -m pip install -r requirements.txt`
-- Aucune migration du `gamelist.xml`
-- Les **Outils** sont devenus **Réglages** (roue dentée) et **Actions** (⋯) : voir [Utilisation](Utilisation)
+- Remplace les fichiers de l’app (garde `screenscraper_config.json`, `ui_settings.json` et `recent_gamelists.json`)
+- Aucune migration du `gamelist.xml` ; aucune nouvelle dépendance depuis la 1.5.0
+- Les types de médias ScreenScraper gardent les valeurs de la 1.6.0 : **wheel** et **titleshot** restent désactivés tant que tu ne les coches pas dans **Réglages › Médias ScreenScraper**
 
-**Gamelist Media Editor** · v1.4.0
+Depuis une version antérieure à la 1.5.0 :
+- En source : `python -m pip install -r requirements.txt` (dépendance **Send2Trash**, pour la Corbeille)
+- Au premier lancement, la langue et les sources de scrape choisies avant sont reprises dans `ui_settings.json`
+- Le compteur de la liste compte les **médias requis** du système (`3/4`) : choisis-les dans **Réglages › Médias requis**
+
+Depuis la 1.3.0 : les **Outils** sont devenus **Réglages** (roue dentée) et **Actions** (⋯), voir [Utilisation](Utilisation).
+
+**Gamelist Media Editor** · v1.7.0
