@@ -1,6 +1,6 @@
 # FAQ
 
-Version documentée : **1.7.0**
+Version documentée : **1.8.0**
 
 ### Faut-il Python ?
 
@@ -10,6 +10,14 @@ Oui seulement depuis les sources (`pip install -r requirements.txt`, dont Pillow
 ### Dois-je indiquer le gamelist au démarrage ?
 
 Non. **📂 Gamelist…**, ou glisse le XML sur l’exe.
+
+### Est-ce que ça marche avec ES-DE ?
+
+Oui. Ouvre `ES-DE/gamelists/<système>/gamelist.xml` (ou le dossier `ES-DE` pour la vue d’ensemble) : les médias sont lus et écrits dans `downloaded_media`, au nom de la ROM, sans balise dans le gamelist. Détails et correspondance des dossiers : [ES-DE](ES-DE).
+
+### Puis-je modifier directement le gamelist de ma Batocera ou de ma Recalbox ?
+
+Oui, par le réseau : *Gamelist…* › bloc **Réseau** › **Rechercher**, ou tape `\\BATOCERA\share\roms\<système>` dans le chemin. Les sauvegardes restent sur ce PC, et GME peut recharger les listes sur Batocera après l'enregistrement. Détails, mot de passe et précautions : [Réseau](Réseau).
 
 ### Est-ce que ça vérifie les ROM Batocera / RetroBat ?
 
@@ -51,4 +59,12 @@ Le bouton Scraper choisit la source selon le dossier du système (arcade → Arc
 
 Filtre sur un média manquant, puis `N` (jeu incomplet suivant), `S` (scraper), Entrée (appliquer), et ainsi de suite.
 
-**Gamelist Media Editor** · v1.7.0
+### Comment mettre GME à jour ?
+
+L’exe le propose tout seul au démarrage (une fois par jour au plus) ou via **Actions › Vérifier les mises à jour** : *Mettre à jour maintenant* télécharge la release officielle, vérifie son empreinte SHA-256, remplace l’exe et redémarre. Tes réglages et sauvegardes restent. L’ancienne version est gardée dans `.gme-update\previous`. Voir [Installation](Installation#mises-à-jour-automatiques).
+
+### Puis-je annuler plusieurs modifications ?
+
+Oui : **↶ Annuler** / **↷ Rétablir** en haut (ou `Ctrl+Z` / `Ctrl+Y` hors des champs de saisie), et le bouton **Historique** pour revenir directement à une étape. 30 étapes par gamelist pendant la session ; le gamelist.xml revient octet pour octet. Les fichiers mis à la Corbeille se récupèrent depuis la Corbeille. Pour revenir plus loin ou après avoir relancé GME : *Actions › Sauvegardes*.
+
+**Gamelist Media Editor** · v1.8.0

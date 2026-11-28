@@ -10,6 +10,37 @@ Version documentée : **1.7.0**
 
 Tu peux changer de système à tout moment sans redémarrer.
 
+**ES-DE** : ouvre `ES-DE/gamelists/<système>/gamelist.xml`, ou le dossier `ES-DE` pour la vue d’ensemble. Les médias sont lus et écrits dans `downloaded_media` par nom de ROM : voir [ES-DE](ES-DE).
+
+## Vue multi-systèmes
+
+Dans **Gamelist…**, va dans ton dossier `roms` (RetroBat `roms`, Batocera `/userdata/roms`, Recalbox `/recalbox/share/roms`, ou le dossier au-dessus) puis clique **Vue multi-systèmes…**. Les 6 derniers dossiers roms ouverts sont listés sous les récents.
+
+- Une ligne par dossier de système (un `gamelist.xml` ou des ROMs ; `bios/`, `saves/`… sont ignorés), avec son nom complet (*Super Nintendo* pour `snes`)
+- Colonnes : jeux, **ROM absentes** (entrées dont le fichier n’existe plus), **hors gamelist** (fichiers ROM non listés), part des jeux avec **image, miniature, marquee, wheel, vidéo** présents sur le disque (survole la case : présents / liens cassés / manquants), jeux **sans description, genre ou date**
+- Totaux de la collection en haut ; clic sur un en-tête pour trier (deux sens)
+- Clic sur un système : il s’ouvre dans l’éditeur (les modifications non enregistrées sont demandées avant). La flèche ▾ à côté du nom du système passe à un autre système ou revient à la vue d’ensemble
+- Un dossier sans gamelist propose **Créer un gamelist…** ; un `gamelist.xml` illisible est signalé
+- L’analyse tourne en arrière-plan (barre de progression, **Arrêter**) et reste en mémoire tant que le gamelist et les dossiers de médias ne changent pas ; **Actualiser** relit tout
+- Lecture seule : l’analyse n’écrit rien
+
+### Actions sur plusieurs systèmes
+
+Coche des systèmes dans la vue d’ensemble (la case de l’en-tête coche tout), puis **Actions sur les systèmes cochés…**. Coche les actions voulues ; elles s’enchaînent **un système à la fois**, dans cet ordre :
+
+1. **Vérifier les ROMs** : ajouter les ROMs absentes du gamelist ; retirer les entrées sans ROM (décoché par défaut, jamais si plus de la moitié manque) et, en option, leurs médias inutilisés
+2. **Vérifier les médias** : retirer les liens vers des fichiers absents ; en option, supprimer les médias inutilisés (jamais si plus de la moitié semble inutilisée : dossier partagé ?)
+3. **Images unies** : les champs à vérifier, et en option la suppression des fichiers
+4. **Supprimer des champs** : les mêmes balises que *Modifier en masse › Supprimer des champs*
+5. **Scraper** avec la source du système (ScreenScraper, ou Arcade Database / Steam) : *Compléter* (seulement les jeux auxquels il manque un champ coché, pour économiser le quota) ou *Remplacer* (tous les jeux)
+
+- Chaque action passe par l’outil d’un seul système : mêmes contrôles et **sauvegarde datée** avant chaque modification (*Sauvegardes › Historique*)
+- ScreenScraper : jamais plus de requêtes à la fois que le `maxthreads` de ton compte, ses requêtes par minute sont respectées et le quota du jour est vérifié avant chaque système. Quota atteint, bannissement ou source bloquée : **toute la série s’arrête** et dit pourquoi ; les systèmes restants sont *non traités* (le lot du système arrêté se reprend depuis l’éditeur)
+- Un système dont un lot de scraping n’est pas fini est ignoré plutôt que remplacé
+- Barre de progression (système, action, jeux), **Arrêter** termine l’étape en cours, puis un **rapport** par système et par action ; **Retour à la vue d’ensemble** relit les compteurs
+- Supprimer des fichiers (toujours vers la Corbeille) demande sa propre case **et** une confirmation en rouge qui les liste. Les ROMs ne sont jamais supprimées
+- Un système en erreur (gamelist illisible…) n’arrête pas les autres ; à la fin, le gamelist ouvert avant est rouvert
+
 ## Interface
 
 | Zone | Rôle |
@@ -103,9 +134,11 @@ Pour tout le gamelist :
 - **Scraper par lot** : les jeux cochés dans la liste, sinon tous ceux affichés ; voir [Scrapers](Scrapers#scraper-par-lot)
 - **Modifier en masse** (aussi le crayon de la barre de sélection) : sur les jeux cochés, affichés ou tous, avec un **aperçu** avant → après obligatoire, une sauvegarde datée avant d’appliquer et **Annuler** dans la notification :
   - *Champ* : une valeur pour genre, développeur, éditeur, date, note, joueurs, langue, région, famille, système arcade, favori / caché / enfant
+  - *Supprimer des champs* : retire entièrement les balises cochées (`<region>`, `<genre>`, `<desc>`, `<sortname>`, `<playcount>`, `<cheevosId>`…, même vides). Chaque balise affiche le nombre de jeux qui l’ont ; une confirmation rappelle les champs et le nombre de jeux. `<name>`, `<path>` et les médias ne sont pas proposés (les médias ont leur onglet). Pour retirer toutes les régions : coche *Région* sur « Toute la gamelist »
   - *Rechercher / remplacer* dans le nom, la description ou un champ texte (texte simple ou expression régulière)
   - *Noms* : d’après le nom du fichier ROM, ou d’après un DAT / une liste MAME (`pacman.zip` → `Pac-Man (Midway)`), avec ou sans les mentions `(Europe)`, `[!]`…
   - *Images* : rogner, réduire ou convertir un média de tous ces jeux (copie des originaux, **Annuler**)
+  - *Images unies* : repère les images d’une seule couleur ou entièrement transparentes (fausses images, téléchargements vides) parmi les types de médias cochés, avec un aperçu (miniature, couleur, fichier), et retire leurs balises. Une petite variation due à la compression JPEG est tolérée. La case *Supprimer aussi les fichiers du disque* (décochée par défaut) les envoie à la **Corbeille** après confirmation, mais seulement les fichiers du dossier du gamelist qu’aucune autre balise n’utilise (les autres sont gardés et listés) ; les ROMs ne sont jamais supprimées. **Annuler** restaure le gamelist, pas les fichiers : récupère-les dans la Corbeille
   - *Médias* : retirer des balises (les fichiers restent) ; *Retirer* : sortir des jeux du gamelist (leurs médias à la Corbeille en option) ; **les ROMs ne sont jamais supprimées**
 - **Outil DAT** : charge un DAT No-Intro, Redump, FBNeo ou MAME que tu as et compare tes ROMs par nom ou, si tu le demandes, par CRC32 / SHA1 : OK, mal nommé, mauvais dump, incomplet, inconnu, manquant ; filtres et export CSV. Les ROMs ne sont jamais renommées, déplacées ni supprimées
 - **Statistiques** : jeux scrapés, complets, médias présents / cassés / manquants par type (avec *Afficher*), genres
@@ -125,20 +158,40 @@ Pour tout le gamelist :
 
   **Nettoyer** met les fichiers cochés à la **Corbeille** (récupérables ; décoche l’option pour les supprimer définitivement) et retire les balises cassées cochées (sauvegarde `.bak` avant). Un fichier utilisé par n’importe quelle balise d’un jeu n’est jamais proposé. Si plus de la moitié des médias semblent inutilisés (dossier partagé avec un autre gamelist ?), rien n’est coché.
 - **Remplir les systèmes arcade** depuis un dump MAME `mame.xml` (`mame.exe -listxml`) ; les jeux qui ont déjà une valeur sont laissés tels quels
-- **Supprimer toutes les balises `<region>`** (confirmation, sauvegarde optionnelle)
 
 ## Réglages (roue dentée)
 
 | Onglet | Contenu |
 |---|---|
-| Général | Thème (sombre, clair ou comme le système) et langue de l’interface, appliqués immédiatement |
+| Général | Thème (sombre, clair ou comme le système) et langue de l’interface, appliqués immédiatement ; **Mises à jour** : vérification au démarrage (une fois par jour au plus) et *Vérifier maintenant* |
 | ScreenScraper | Compte membre, région préférée, **threads** (Auto ou moins), **cache** des réponses, test de connexion ; chaque réglage est enregistré dès qu’il change |
 | Médias ScreenScraper | Pour chaque média : activé ou non, type ScreenScraper et région essayée en premier |
 | Sources de scrape | Les sources forcées par système depuis le menu ▾ du bouton Scraper, avec retour à l’automatique |
+| Sources de secours | LaunchBox, TheGamesDB, IGDB : activation, ordre de la chaîne, clés, téléchargement de la base LaunchBox, champs par source, « continuer au quota ScreenScraper » (voir [Scrapers](Scrapers#sources-de-secours-launchbox-thegamesdb-igdb)) ; gardé dans `sources_config.json` |
 | Médias requis | Les médias qu’un jeu du système ouvert doit avoir, et les autres systèmes personnalisés |
 | Raccourcis clavier | La liste ci-dessous |
 
 Ces réglages (et la langue) sont gardés dans `ui_settings.json`, à côté de l’exe.
+
+## Annuler / Rétablir
+
+Les boutons **↶ Annuler** et **↷ Rétablir** en haut à droite reviennent en arrière ou en avant d’une étape ; leur infobulle dit laquelle (*Annuler : Enregistrement : Sonic*). Le bouton **Historique** à côté liste les étapes de la session (les plus récentes en haut, les étapes annulées barrées) : un clic sur l’une d’elles y revient directement, *Avant ces modifications* annule tout.
+
+- Une étape = une action : un enregistrement, une modification en masse sur 2 000 jeux, une vérification des ROMs, un scrap, **un scrap par lot entier**, une retouche d’image, une restauration de sauvegarde.
+- 30 étapes par gamelist ouvert, en mémoire pour la session (les **sauvegardes datées** restent la protection durable).
+- Une nouvelle modification après une annulation efface ce qui pouvait être rétabli.
+- Si le gamelist.xml a été modifié **en dehors de GME** entre-temps (autre outil, EmulationStation), l’annulation est refusée et l’historique remis à zéro, pour ne pas écraser ce changement.
+- Seul le **gamelist.xml** revient en arrière : les fichiers mis à la Corbeille se récupèrent depuis la Corbeille, les médias téléchargés restent sur le disque (l’étape l’indique avant d’annuler). Exception : une **retouche d’image** remet l’image d’origine (cette étape ne peut ensuite pas être rétablie).
+- Impossible pendant un scrap par lot ou des actions sur plusieurs systèmes.
+- Le bouton *Annuler* des notifications (modifier en masse, images unies, éditeur d’image) annule l’étape correspondante.
+
+## Analyses longues
+
+Les images unies, la vérification des ROMs et celle des médias tournent en arrière-plan. Si l’analyse dure, une **barre de progression** apparaît avec *X / Y*, l’élément en cours et **Arrêter** (sur un petit gamelist, le résultat arrive avant). Une analyse ne fait que lire : l’arrêter ne modifie rien. *Appliquer* réutilise l’analyse vérifiée tant que rien n’a changé ; sinon GME analyse à nouveau et te laisse vérifier le résultat.
+
+## Mises à jour
+
+**Actions › Vérifier les mises à jour** (ou la vérification au démarrage) : si une version plus récente existe, une fenêtre montre sa version, sa date et ses nouveautés, avec **Mettre à jour maintenant**, **Plus tard** et **Ignorer cette version** (la vérification au démarrage ne la propose plus ; une vérification à la main la montre encore). La mise à jour télécharge et vérifie la nouvelle version (barre de progression, *Arrêter* : rien n’est gardé), puis GME redémarre tout seul ; la page se recharge quand la nouvelle version répond. Elle attend la fin d’un scrape par lot ou d’actions sur plusieurs systèmes. Depuis les sources Python, la fenêtre donne le lien de la release. Détails : [Installation](Installation#mises-à-jour-automatiques).
 
 ## Raccourcis
 
@@ -153,6 +206,8 @@ Ces réglages (et la langue) sont gardés dans `ui_settings.json`, à côté de 
 | `X` | Cocher / décocher le jeu ouvert pour le scrape par lot (`Maj`+clic : tous jusqu’à ce jeu, `Échap` : tout décocher) |
 | Entrée | Appliquer le scrape (fenêtre de comparaison) |
 | `Ctrl+S` | Enregistrer |
+| `Ctrl+Z` | Annuler la dernière modification du gamelist (dans un champ de saisie : annule la frappe, comme d’habitude) |
+| `Ctrl+Y` ou `Ctrl+Maj+Z` | Rétablir |
 | `Ctrl+F` ou `/` | Rechercher |
 | Échap | Fermer une fenêtre ou un menu |
 | `?` | Liste des raccourcis |
